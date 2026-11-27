@@ -246,7 +246,6 @@ chrome();stats();
 function showGate(bad){$("gate").hidden=false;$("gate").style.display="flex";$("gateErr").textContent=bad?T[lang].gateErr:"";$("list").innerHTML="";$("code").focus()}
 async function load(){
  if(!URL_||URL_.includes("PASTE")){$("list").innerHTML=`<p class="empty">${T[lang].noCfg}</p>`;return}
- if(!code){showGate(false);return}
  try{
   const r=await fetch(URL_+"?code="+encodeURIComponent(code));const j=await r.json();
   if(j.error==="passcode"){showGate(true);return}

@@ -14,7 +14,8 @@ function sheet_() {
 }
 function ok_(code) {
   const pass = PropertiesService.getScriptProperties().getProperty("PASSCODE");
-  return !!pass && String(code || "") === pass;
+  if (!pass) return true; // no PASSCODE set: anyone with the link can view and edit
+  return String(code || "") === pass;
 }
 function out_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);

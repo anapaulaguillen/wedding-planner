@@ -9,7 +9,8 @@ The page is hosted on GitHub Pages. The rows are stored in a Google Sheet that A
    Go to **File > Import > Upload**, choose `starting-rows.csv`, and pick **Replace current sheet**.
    Rename the tab at the bottom to **Tracker** (exactly that).
 2. **Add the script.** In the Sheet, open **Extensions > Apps Script**. Delete what's in `Code.gs`, paste in the contents of [`apps-script/Code.gs`](apps-script/Code.gs) and click **Save**.
-3. **Set the passcode.** In Apps Script, click the gear (**Project Settings**). Under **Script properties**, click **Add script property**. Set the name to `PASSCODE` and the value to the passcode you'll share with helpers. Save.
+3. **Set the passcode (optional).** In Apps Script, click the gear (**Project Settings**). Under **Script properties**, click **Add script property**. Set the name to `PASSCODE` and the value to the passcode you'll share with helpers. Save.
+   Skip this step to have no passcode. Then anyone who has or finds the link can see, change and delete every row.
 4. **Deploy.** Click **Deploy > New deployment**. Under the gear, choose **Web app**. Set *Execute as* to **Me** and *Who has access* to **Anyone**. Click **Deploy**, approve the permissions, and copy the **Web app URL**.
 5. **Connect the page.** Paste that URL into [`config.js`](config.js), between the quotes.
 6. **Share.** Send helpers the GitHub Pages link and the passcode.
