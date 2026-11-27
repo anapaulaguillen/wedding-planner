@@ -2,7 +2,7 @@
  * Wedding tracker backend: stores the rows in this Google Sheet.
  * Setup: see README.md. Set the PASSCODE in Project Settings > Script properties.
  */
-const COLS = ["id","cat","status","owner","due","price","paid","t_es","t_en","nx_es","nx_en","d_es","d_en","order","updated"];
+const COLS = ["id","cat","status","owner","due","price","extra","paid","t_es","t_en","nx_es","nx_en","d_es","d_en","order","updated"];
 const EDITABLE = COLS.filter(c => c !== "id" && c !== "updated");
 
 function sheet_() {

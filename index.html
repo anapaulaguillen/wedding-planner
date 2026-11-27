@@ -42,7 +42,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .btn.del{color:#b3261e;border-color:currentColor}
 .cat{margin-top:22px}
 .sheet{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;min-width:1080px;font-size:15px}
+table{border-collapse:collapse;width:100%;min-width:1180px;font-size:15px}
 th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:0;vertical-align:top;text-align:left}
 th:last-child,td:last-child{border-right:0}
 thead th{position:sticky;top:0;background:var(--card);font-weight:500;font-size:13px;color:var(--mut);padding:8px 10px;white-space:nowrap;z-index:1}
@@ -104,9 +104,9 @@ tr.s-todo td.st{box-shadow:inset 4px 0 0 var(--line)}tr.s-progress td.st{box-sha
 <script>
 {
 const T={
-es:{sub:"Sábado 14 de agosto de 2027 · Hostería Dos Chorreras, Cuenca · Ceremonia 16h00, recepción 17h00",daysLeft:"días para la boda",tasksDone:"filas resueltas",estimated:"costo estimado (USD)",paidOf:"pagado",left:"pendiente",search:"Buscar…",allCats:"Todas las categorías",allSt:"Todos los estados",allOw:"Todos los responsables",noOw:"Sin responsable",add:"+ Añadir fila",addHere:"+ Añadir fila aquí",loading:"Cargando…",none:"Nada coincide con este filtro.",noDb:"No se pudo conectar con la hoja de Google. Revisa tu conexión y recarga.",gateT:"Ingresa el código para ver y editar",gateB:"Entrar",gateErr:"Código incorrecto.",noCfg:"Falta configurar la dirección de la hoja de Google (config.js).",refresh:"Actualizado",empty:"Aún no hay filas. Usa + Añadir fila.",title:"Elemento",owner:"Responsable",next:"Próxima acción",status:"Estado",due:"Fecha",cost:"Costo $",paid:"Pagado $",comments:"Comentarios / definiciones",del:"Eliminar",delRow:"Eliminar fila",cancel:"Cancelar",confirmDel:"¿Eliminar esta fila?",saving:"Guardando…",saved:"Guardado",err:"No se pudo guardar. Intenta de nuevo.",ro:"Solo lectura: no tienes permiso para editar.",rows:"filas",open:"abiertas",keyInfo:"Datos clave",
+es:{sub:"Sábado 14 de agosto de 2027 · Hostería Dos Chorreras, Cuenca · Ceremonia 16h00, recepción 17h00",daysLeft:"días para la boda",tasksDone:"filas resueltas",estimated:"costo estimado (USD)",paidOf:"pagado",left:"pendiente",search:"Buscar…",allCats:"Todas las categorías",allSt:"Todos los estados",allOw:"Todos los responsables",noOw:"Sin responsable",add:"+ Añadir fila",addHere:"+ Añadir fila aquí",loading:"Cargando…",none:"Nada coincide con este filtro.",noDb:"No se pudo conectar con la hoja de Google. Revisa tu conexión y recarga.",gateT:"Ingresa el código para ver y editar",gateB:"Entrar",gateErr:"Código incorrecto.",noCfg:"Falta configurar la dirección de la hoja de Google (config.js).",refresh:"Actualizado",empty:"Aún no hay filas. Usa + Añadir fila.",title:"Elemento",owner:"Responsable",next:"Próxima acción",status:"Estado",due:"Fecha",cost:"Costo $",rel:"Costos relacionados $",paid:"Pagado $",comments:"Comentarios / definiciones",del:"Eliminar",delRow:"Eliminar fila",cancel:"Cancelar",confirmDel:"¿Eliminar esta fila?",saving:"Guardando…",saved:"Guardado",err:"No se pudo guardar. Intenta de nuevo.",ro:"Solo lectura: no tienes permiso para editar.",rows:"filas",open:"abiertas",keyInfo:"Datos clave",
  st:{todo:"Pendiente",progress:"En proceso",booked:"Reservado",done:"Listo",notneeded:"No se necesita"}},
-en:{sub:"Saturday, August 14, 2027 · Hostería Dos Chorreras, Cuenca · Ceremony 4 pm, reception 5 pm",daysLeft:"days to the wedding",tasksDone:"rows settled",estimated:"estimated cost (USD)",paidOf:"paid",left:"left",search:"Search…",allCats:"All categories",allSt:"All statuses",allOw:"All owners",noOw:"No owner",add:"+ Add row",addHere:"+ Add row here",loading:"Loading…",none:"Nothing matches this filter.",noDb:"Couldn't reach the Google Sheet. Check your connection and reload.",gateT:"Enter the passcode to view and edit",gateB:"Enter",gateErr:"Wrong passcode.",noCfg:"The Google Sheet address isn't set up yet (config.js).",refresh:"Updated",empty:"No rows yet. Use + Add row.",title:"Item",owner:"Owner",next:"Next action",status:"Status",due:"Date",cost:"Cost $",paid:"Paid $",comments:"Comments / definitions",del:"Delete",delRow:"Delete row",cancel:"Cancel",confirmDel:"Delete this row?",saving:"Saving…",saved:"Saved",err:"Couldn't save. Try again.",ro:"Read only: you don't have permission to edit.",rows:"rows",open:"open",keyInfo:"Key details",
+en:{sub:"Saturday, August 14, 2027 · Hostería Dos Chorreras, Cuenca · Ceremony 4 pm, reception 5 pm",daysLeft:"days to the wedding",tasksDone:"rows settled",estimated:"estimated cost (USD)",paidOf:"paid",left:"left",search:"Search…",allCats:"All categories",allSt:"All statuses",allOw:"All owners",noOw:"No owner",add:"+ Add row",addHere:"+ Add row here",loading:"Loading…",none:"Nothing matches this filter.",noDb:"Couldn't reach the Google Sheet. Check your connection and reload.",gateT:"Enter the passcode to view and edit",gateB:"Enter",gateErr:"Wrong passcode.",noCfg:"The Google Sheet address isn't set up yet (config.js).",refresh:"Updated",empty:"No rows yet. Use + Add row.",title:"Item",owner:"Owner",next:"Next action",status:"Status",due:"Date",cost:"Cost $",rel:"Related costs $",paid:"Paid $",comments:"Comments / definitions",del:"Delete",delRow:"Delete row",cancel:"Cancel",confirmDel:"Delete this row?",saving:"Saving…",saved:"Saved",err:"Couldn't save. Try again.",ro:"Read only: you don't have permission to edit.",rows:"rows",open:"open",keyInfo:"Key details",
  st:{todo:"To do",progress:"In progress",booked:"Booked",done:"Done",notneeded:"Not needed"}}};
 const CATS=[["ceremony","Ceremonia","Ceremony"],["rehearsal","Cena de ensayo","Rehearsal dinner"],["food","Comida y salón","Food & venue"],["drinks","Bebidas","Drinks"],["party","Fiesta","Party"],["attire","Vestuario, belleza e invitaciones","Attire, beauty & invitations"],["events","Eventos alrededor de la boda","Events around the wedding"],["decor","Decoración del salón","Reception decor"],["sweetdecor","Decoración de la estación de torta y dulces","Cake & sweets station decor"],["bridal","Flores de novia y cortejo","Bridal party flowers"],["dance","Pista de baile (opcional)","Dance floor (optional)"],["cerdecor","Decoración de ceremonia","Ceremony decor"],["logistics","Logística","Logistics"],["other","Otros","Other"]];
 const ST=["todo","progress","booked","done","notneeded"];
@@ -120,7 +120,7 @@ const money=n=>"$"+Math.round(n).toLocaleString(lang==="es"?"es-EC":"en-US");
 const tx=(it,f)=>it[f+"_"+lang]||it[f+"_"+(lang==="es"?"en":"es")]||"";
 const catOf=i=>CATS.some(k=>k[0]===i.cat)?i.cat:"other";
 const catName=c=>{const x=CATS.find(k=>k[0]===c)||CATS[CATS.length-1];return lang==="es"?x[1]:x[2]};
-const total=it=>+it.price||0;
+const total=it=>(+it.price||0)+(+it.extra||0);
 const isOpen=i=>!["done","notneeded"].includes(i.status);
 function chrome(){
  const t=T[lang];document.documentElement.lang=lang;
@@ -162,6 +162,7 @@ function row(it){
 <td class="nx" data-l="${t.next}"><textarea rows="1" data-f="nx" aria-label="${t.next}"${dis}>${esc(tx(it,"nx"))}</textarea></td>
 <td class="du" data-l="${t.due}"><input type="date" data-f="due" aria-label="${t.due}" value="${esc(it.due||"")}"${dis}></td>
 <td class="num" data-l="${t.cost}"><input type="number" min="0" step="0.01" inputmode="decimal" data-f="price" aria-label="${t.cost}" value="${esc(it.price??"")}"${dis}></td>
+<td class="num" data-l="${t.rel}"><input type="number" min="0" step="0.01" inputmode="decimal" data-f="extra" aria-label="${t.rel}" value="${esc(it.extra??"")}"${dis}></td>
 <td class="num" data-l="${t.paid}"><input type="number" min="0" step="0.01" inputmode="decimal" data-f="paid" aria-label="${t.paid}" value="${esc(it.paid||"")}"${dis}></td>
 <td class="cm" data-l="${t.comments}"><textarea rows="1" data-f="d" aria-label="${t.comments}"${dis}>${esc(tx(it,"d"))}</textarea></td>
 <td class="x">${canWrite?`<button class="xb" data-del="${id}" aria-label="${t.delRow}" title="${t.delRow}">×</button>`:""}</td></tr>`;
@@ -175,11 +176,11 @@ function render(){
  const q=$("q").value.trim().toLowerCase(),fc=$("fCat").value,fs=$("fSt").value,fo=$("fOw").value;
  const vis=items.filter(i=>(!fc||catOf(i)===fc)&&(!fs||(fs==="open"?isOpen(i):i.status===fs))&&(!fo||(fo==="-"?!i.owner:String(i.owner||"").toLowerCase().includes(fo.toLowerCase())))&&(!q||[i.t_es,i.t_en,i.nx_es,i.nx_en,i.d_es,i.d_en,i.owner].join(" ").toLowerCase().includes(q)));
  if(!vis.length){$("list").innerHTML=`<p class="empty">${t.none}</p>`;return}
- const head=`<thead><tr><th>${t.status}</th><th>${t.title}</th><th>${t.owner}</th><th>${t.next}</th><th>${t.due}</th><th style="text-align:right">${t.cost}</th><th style="text-align:right">${t.paid}</th><th>${t.comments}</th><th></th></tr></thead>`;
+ const head=`<thead><tr><th>${t.status}</th><th>${t.title}</th><th>${t.owner}</th><th>${t.next}</th><th>${t.due}</th><th style="text-align:right">${t.cost}</th><th style="text-align:right">${t.rel}</th><th style="text-align:right">${t.paid}</th><th>${t.comments}</th><th></th></tr></thead>`;
  const body=CATS.map(c=>{
   const g=vis.filter(i=>catOf(i)===c[0]);if(!g.length)return"";
   const sum=g.filter(i=>i.status!=="notneeded").reduce((a,i)=>a+total(i),0),op=g.filter(isOpen).length;
-  return `<tr class="grp"><td colspan="9"><h2>${esc(catName(c[0]))}<small>${g.length} ${t.rows} · ${op} ${t.open}${sum?" · "+money(sum):""}${canWrite?` · <button class="addr" data-addcat="${c[0]}">${t.addHere}</button>`:""}</small></h2></td></tr>`+g.map(row).join("");
+  return `<tr class="grp"><td colspan="10"><h2>${esc(catName(c[0]))}<small>${g.length} ${t.rows} · ${op} ${t.open}${sum?" · "+money(sum):""}${canWrite?` · <button class="addr" data-addcat="${c[0]}">${t.addHere}</button>`:""}</small></h2></td></tr>`+g.map(row).join("");
  }).join("");
  $("list").innerHTML=(canWrite?"":`<p class="note">${t.ro}</p>`)+`<div class="sheet"><table>${head}<tbody>${body}</tbody></table></div>`;
  grow($("list"));
@@ -201,10 +202,23 @@ async function save(id,patch){
 }
 function editing(){const a=document.activeElement;return !!(a&&a.closest&&a.closest("#list tr[data-id]"))}
 function apply(rows){
- items=rows.map(r=>({...r,id:String(r.id),price:r.price===""?null:r.price,paid:r.paid===""?0:r.paid})).sort((x,y)=>(+x.order||0)-(+y.order||0));
+ items=rows.map(r=>({...r,id:String(r.id),price:r.price===""?null:r.price,extra:r.extra===""||r.extra===undefined?null:r.extra,paid:r.paid===""?0:r.paid})).sort((x,y)=>(+x.order||0)-(+y.order||0));
  ready=true;db=true;
  if(editing()){stats();return}
  owners();render();
+}
+function onEdit(e){
+ const el=e.target,tr=el.closest("tr[data-id]");if(!tr||!el.dataset.f)return;
+ const id=tr.dataset.id,f=el.dataset.f,it=items.find(i=>i.id===id);if(!it)return;
+ let key=["t","nx","d"].includes(f)?f+"_"+lang:f,val=el.value;
+ if(["price","extra","paid"].includes(f))val=val===""?null:+val;
+ it[key]=val;
+ if(el.tagName==="TEXTAREA"){el.style.height="auto";el.style.height=el.scrollHeight+"px"}
+ const k=id+key;clearTimeout(timers[k]);
+ const sel=el.tagName==="SELECT";
+ timers[k]=setTimeout(()=>save(id,{[key]:val}),sel?0:700);
+ if(sel){tr.className="s-"+val;$("prog")&&stats()}
+ if(["price","extra","paid"].includes(f))stats();
 }
 $("list").addEventListener("input",e=>{if(e.target.tagName!=="SELECT")onEdit(e)});
 $("list").addEventListener("change",e=>{if(e.target.tagName==="SELECT")onEdit(e)});
@@ -218,7 +232,7 @@ async function addRow(cat){
  if(!db)return;
  const id="n"+Date.now().toString(36),inCat=items.filter(i=>catOf(i)===cat);
  const ord=(inCat.length?Math.max(...inCat.map(i=>+i.order||0)):Math.max(0,...items.map(i=>+i.order||0)))+1;
- const row={cat,status:"todo",owner:"",due:"",price:null,paid:0,t_es:"",t_en:"",nx_es:"",nx_en:"",d_es:"",d_en:"",order:ord};
+ const row={cat,status:"todo",owner:"",due:"",price:null,extra:null,paid:0,t_es:"",t_en:"",nx_es:"",nx_en:"",d_es:"",d_en:"",order:ord};
  $("fSt").value="";$("q").value="";$("fOw").value="";if($("fCat").value&&$("fCat").value!==cat)$("fCat").value="";
  items.push({id,...row});items.sort((x,y)=>(+x.order||0)-(+y.order||0));render();
  const x=document.querySelector(`tr[data-id="${id}"] td.it textarea`);if(x)x.focus();
