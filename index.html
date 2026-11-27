@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matrimonio Duncan &amp; Ana Paula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, calm, organised; a planner's working notebook
+   IDEA: the wedding order of service card, turned into a working checklist
+   PICTURE: the tracker itself, under a sage band with countdown and budget meter
+   COLOUR and TYPE: white and sage green (the wedding colours), ink green-black, gold accent; Cormorant + Jost
+   LAYOUT: sage header band, summary strip, filters, grouped list; key details at the end */
+:root{color-scheme:light dark;--bg:light-dark(#f2eadc,#1d1a15);--ink:light-dark(#2b241b,#efe8dc);--mut:light-dark(#6e6253,#b3a794);--sage:light-dark(#e2d3b8,#4a4033);--sage2:light-dark(#ffffff,#2a251e);--line:light-dark(#e2d6c2,#3a332a);--gold:light-dark(#9a7b4f,#cfae7e);--card:light-dark(#ffffff,#25211b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:30px}
+header{background:var(--sage);color:light-dark(#2b241b,#efe8dc)}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sub{margin-top:8px;font-size:17px}
+.lang{display:flex;border:1px solid currentColor;border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;color:inherit;font:inherit;min-height:44px;padding:0 18px;cursor:pointer}
+.lang button[aria-pressed=true]{background:light-dark(#2b241b,#efe8dc);color:var(--sage)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:26px}
+.stat{background:light-dark(rgba(255,255,255,.55),rgba(0,0,0,.2));border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(28px,4vw,38px);line-height:1;white-space:nowrap}
+.stat span{font-size:14px}
+.meter{height:8px;background:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.12));border-radius:9px;margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 10px}
+
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#q{flex:1 1 220px}
+.btn{font:inherit;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.del{color:#b3261e;border-color:currentColor}
+.cat{margin-top:22px}
+.sheet{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:1080px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:0;vertical-align:top;text-align:left}
+th:last-child,td:last-child{border-right:0}
+thead th{position:sticky;top:0;background:var(--card);font-weight:500;font-size:13px;color:var(--mut);padding:8px 10px;white-space:nowrap;z-index:1}
+tr.grp td{background:var(--sage2);padding:10px 12px}
+tr.grp h2{font-size:22px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+tr.grp small{font-family:Jost,sans-serif;font-size:13px;font-weight:400;color:var(--mut)}
+td input,td textarea,td select{width:100%;border:0;border-radius:0;background:transparent;min-height:44px;padding:10px;font-size:15px;line-height:1.4}
+td textarea{resize:none;overflow:hidden;field-sizing:content;min-height:44px;display:block}
+td input:focus,td textarea:focus,td select:focus{background:var(--card);outline:2px solid var(--gold);outline-offset:-2px}
+td.num input{text-align:right;font-variant-numeric:tabular-nums}
+td.st{width:128px}td.ow{width:130px}td.du{width:140px}td.num{width:96px}td.x{width:44px}
+tr.s-done td,tr.s-notneeded td{color:var(--mut)}tr.s-done textarea,tr.s-notneeded textarea{color:var(--mut)}
+tr.s-notneeded td.it textarea{text-decoration:line-through}
+td.st select{font-weight:500}
+tr.s-todo td.st{box-shadow:inset 4px 0 0 var(--line)}tr.s-progress td.st{box-shadow:inset 4px 0 0 var(--gold)}tr.s-booked td.st{box-shadow:inset 4px 0 0 var(--sage)}tr.s-done td.st{box-shadow:inset 4px 0 0 var(--ink)}
+.xb{width:44px;height:44px;border:0;background:none;color:var(--mut);font-size:20px;cursor:pointer}.xb:hover{color:#b3261e}
+.addr{font:inherit;font-size:14px;border:0;background:none;color:var(--ink);text-decoration:underline;cursor:pointer;min-height:36px}
+@media(max-width:700px){table{min-width:0}.sheet{border:0}thead{display:none}tbody tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:6px 0}tbody tr.grp{display:block}td{border:0;width:auto!important}td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut);padding:4px 10px 0}td.it,td.nx,td.cm{grid-column:1/-1}tr.grp td::before,td.x::before{content:none}}
+.note{background:var(--sage2);border-radius:10px;padding:12px 16px;margin:0 0 16px;font-size:15px}
+.empty{color:var(--mut);padding:30px 0;text-align:center}
+.info{background:var(--sage2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:18px}
+.grid h3{font-size:22px;margin-bottom:6px}.grid p{margin:4px 0}
+.saving{font-size:13px;color:var(--mut);min-height:20px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;place-items:center;padding:16px;z-index:5}
+.modal.on{display:grid}.modal div{background:var(--card);padding:20px;border-radius:12px;max-width:380px}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style></head><body>
+<header class="band"><div class="wrap">
+ <div class="top">
+  <div><h1>Matrimonio Duncan &amp; Ana Paula</h1><div class="sub" id="sub"></div></div>
+  <div class="lang" role="group" aria-label="Language"><button id="l-es" data-l="es">Español</button><button id="l-en" data-l="en">English</button></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><b id="days"></b><span data-t="daysLeft"></span></div>
+  <div class="stat"><b id="prog"></b><span data-t="tasksDone"></span><div class="meter"><i id="progBar" style="width:0"></i></div></div>
+  <div class="stat"><b id="budget"></b><span data-t="estimated"></span></div>
+  <div class="stat"><b id="paid"></b><span id="paidLbl"></span><div class="meter"><i id="paidBar" style="width:0"></i></div></div>
+ </div>
+</div></header>
+<main class="band"><div class="wrap">
+ <div class="bar">
+  <input id="q" type="search" autocomplete="off">
+  <select id="fCat" aria-label="Category"></select>
+  <select id="fSt" aria-label="Status"></select>
+  <select id="fOw" aria-label="Owner"></select>
+  <button class="btn pri" id="add"></button>
+ </div>
+ <form id="gate" class="note" hidden style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label for="code" id="gateT"></label><input id="code" type="password" autocomplete="current-password" style="flex:1 1 180px"><button class="btn pri" id="gateB"></button><span id="gateErr" style="color:#b3261e"></span></form>
+ <div class="saving" id="saving" aria-live="polite"></div>
+ <div id="list"><p class="empty">Cargando… / Loading…</p></div>
+</div></main>
+<section class="band info"><div class="wrap">
+ <h2 data-t="keyInfo"></h2>
+ <div class="grid" id="info"></div>
+</div></section>
+<div class="modal" id="modal"><div><p id="mTxt"></p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" id="mNo"></button><button class="btn del" id="mYes"></button></div></div></div>
+<script src="config.js"></script>
+<script>
+{
+const T={
+es:{sub:"Sábado 14 de agosto de 2027 · Hostería Dos Chorreras, Cuenca · Ceremonia 16h00, recepción 17h00",daysLeft:"días para la boda",tasksDone:"filas resueltas",estimated:"costo estimado (USD)",paidOf:"pagado",left:"pendiente",search:"Buscar…",allCats:"Todas las categorías",allSt:"Todos los estados",allOw:"Todos los responsables",noOw:"Sin responsable",add:"+ Añadir fila",addHere:"+ Añadir fila aquí",loading:"Cargando…",none:"Nada coincide con este filtro.",noDb:"No se pudo conectar con la hoja de Google. Revisa tu conexión y recarga.",gateT:"Ingresa el código para ver y editar",gateB:"Entrar",gateErr:"Código incorrecto.",noCfg:"Falta configurar la dirección de la hoja de Google (config.js).",refresh:"Actualizado",empty:"Aún no hay filas. Usa + Añadir fila.",title:"Elemento",owner:"Responsable",next:"Próxima acción",status:"Estado",due:"Fecha",cost:"Costo $",paid:"Pagado $",comments:"Comentarios / definiciones",del:"Eliminar",delRow:"Eliminar fila",cancel:"Cancelar",confirmDel:"¿Eliminar esta fila?",saving:"Guardando…",saved:"Guardado",err:"No se pudo guardar. Intenta de nuevo.",ro:"Solo lectura: no tienes permiso para editar.",rows:"filas",open:"abiertas",keyInfo:"Datos clave",
+ st:{todo:"Pendiente",progress:"En proceso",booked:"Reservado",done:"Listo",notneeded:"No se necesita"}},
+en:{sub:"Saturday, August 14, 2027 · Hostería Dos Chorreras, Cuenca · Ceremony 4 pm, reception 5 pm",daysLeft:"days to the wedding",tasksDone:"rows settled",estimated:"estimated cost (USD)",paidOf:"paid",left:"left",search:"Search…",allCats:"All categories",allSt:"All statuses",allOw:"All owners",noOw:"No owner",add:"+ Add row",addHere:"+ Add row here",loading:"Loading…",none:"Nothing matches this filter.",noDb:"Couldn't reach the Google Sheet. Check your connection and reload.",gateT:"Enter the passcode to view and edit",gateB:"Enter",gateErr:"Wrong passcode.",noCfg:"The Google Sheet address isn't set up yet (config.js).",refresh:"Updated",empty:"No rows yet. Use + Add row.",title:"Item",owner:"Owner",next:"Next action",status:"Status",due:"Date",cost:"Cost $",paid:"Paid $",comments:"Comments / definitions",del:"Delete",delRow:"Delete row",cancel:"Cancel",confirmDel:"Delete this row?",saving:"Saving…",saved:"Saved",err:"Couldn't save. Try again.",ro:"Read only: you don't have permission to edit.",rows:"rows",open:"open",keyInfo:"Key details",
+ st:{todo:"To do",progress:"In progress",booked:"Booked",done:"Done",notneeded:"Not needed"}}};
+const CATS=[["ceremony","Ceremonia","Ceremony"],["rehearsal","Cena de ensayo","Rehearsal dinner"],["food","Comida y salón","Food & venue"],["drinks","Bebidas","Drinks"],["party","Fiesta","Party"],["attire","Vestuario, belleza e invitaciones","Attire, beauty & invitations"],["events","Eventos alrededor de la boda","Events around the wedding"],["decor","Decoración del salón","Reception decor"],["sweetdecor","Decoración de la estación de torta y dulces","Cake & sweets station decor"],["bridal","Flores de novia y cortejo","Bridal party flowers"],["dance","Pista de baile (opcional)","Dance floor (optional)"],["cerdecor","Decoración de ceremonia","Ceremony decor"],["logistics","Logística","Logistics"],["other","Otros","Other"]];
+const ST=["todo","progress","booked","done","notneeded"];
+const INFO={es:[["El evento","Matrimonio Duncan & Ana Paula. Hostería Dos Chorreras, salón Quinuas. Ceremonia simbólica 16h00, evento 17h00 aprox. Cóctel primero, luego salón con brindis, mesas y pista. 110–120 invitados. Colores: blanco y verde salvia."],["Fechas clave","26 ene – 3 feb: degustaciones y citas (27 ene: vestido). Jueves 12 ago: fiesta del jueves. Viernes 13 ago: city tour y ensayo. Sábado 14 ago: la boda."],["Wedding planner","Diego Torres Events (Diego Torres Cevallos y Rina Cevallos). Sus datos de contacto y de pago están en la fila «Contacto del wedding planner», en Otros."],["Por confirmar","La hoja del planner dice 14 de agosto de 2026; aquí se usa 2027. Los precios de la decoración aún no están en la proforma."]],
+en:[["The event","Duncan & Ana Paula's wedding. Hostería Dos Chorreras, Quinuas hall. Symbolic ceremony 4 pm, event about 5 pm. Cocktail first, then the hall for toast, tables and dance floor. 110–120 guests. Colors: white and sage green."],["Key dates","Jan 26 – Feb 3: tastings and appointments (Jan 27: dress). Thursday Aug 12: Thursday night party. Friday Aug 13: city tour and rehearsal. Saturday Aug 14: the wedding."],["Wedding planner","Diego Torres Events (Diego Torres Cevallos and Rina Cevallos). Their contact and payment details are in the \"Wedding planner contact\" row, under Other."],["To confirm","The planner's sheet says August 14, 2026; this tracker uses 2027. Decor prices aren't in the quote yet."]]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang="es";try{lang=localStorage.getItem("wlang")||"es"}catch(e){}
+let items=[],db=null,col=null,ready=false,canWrite=true,pending=null;
+const money=n=>"$"+Math.round(n).toLocaleString(lang==="es"?"es-EC":"en-US");
+const tx=(it,f)=>it[f+"_"+lang]||it[f+"_"+(lang==="es"?"en":"es")]||"";
+const catOf=i=>CATS.some(k=>k[0]===i.cat)?i.cat:"other";
+const catName=c=>{const x=CATS.find(k=>k[0]===c)||CATS[CATS.length-1];return lang==="es"?x[1]:x[2]};
+const total=it=>+it.price||0;
+const isOpen=i=>!["done","notneeded"].includes(i.status);
+function chrome(){
+ const t=T[lang];document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+ $("sub").textContent=t.sub;$("q").placeholder=t.search;$("q").setAttribute("aria-label",t.search);$("add").textContent=t.add;
+ $("l-es").setAttribute("aria-pressed",lang==="es");$("l-en").setAttribute("aria-pressed",lang==="en");
+ const fc=$("fCat").value,fs=$("fSt").value;
+ $("fCat").innerHTML=`<option value="">${t.allCats}</option>`+CATS.map(c=>`<option value="${c[0]}">${esc(catName(c[0]))}</option>`).join("");
+ $("fSt").innerHTML=`<option value="">${t.allSt}</option><option value="open">${lang==="es"?"Solo abiertas":"Open only"}</option>`+ST.map(s=>`<option value="${s}">${t.st[s]}</option>`).join("");
+ $("fCat").value=fc;$("fSt").value=fs;owners();
+ $("info").innerHTML=INFO[lang].map(([h,p])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+ $("mNo").textContent=t.cancel;$("mYes").textContent=t.del;$("gateT").textContent=t.gateT;$("gateB").textContent=t.gateB;
+}
+function owners(){
+ const t=T[lang],v=$("fOw").value,set=new Set();
+ items.forEach(i=>String(i.owner||"").split(/\s*(?:&|,|\by\b|\band\b)\s*/).forEach(o=>{o=o.trim();if(o)set.add(o)}));
+ const list=[...set].sort((a,b)=>a.localeCompare(b));
+ $("fOw").innerHTML=`<option value="">${t.allOw}</option><option value="-">${t.noOw}</option>`+list.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join("");
+ $("fOw").value=[...$("fOw").options].some(o=>o.value===v)?v:"";
+ let dl=$("owl");if(!dl){dl=document.createElement("datalist");dl.id="owl";document.body.appendChild(dl)}
+ dl.innerHTML=list.map(o=>`<option value="${esc(o)}">`).join("");
+}
+function stats(){
+ const t=T[lang],d=Math.ceil((new Date("2027-08-14T16:00:00-05:00")-Date.now())/864e5);
+ $("days").textContent=Math.max(0,d);
+ const done=items.filter(i=>["booked","done","notneeded"].includes(i.status)).length;
+ $("prog").textContent=items.length?`${done} / ${items.length}`:"–";$("progBar").style.width=(items.length?done/items.length*100:0)+"%";
+ const est=items.filter(i=>i.status!=="notneeded").reduce((a,i)=>a+total(i),0),pd=items.reduce((a,i)=>a+(+i.paid||0),0);
+ $("budget").textContent=money(est);$("paid").textContent=money(pd);
+ $("paidLbl").textContent=`${t.paidOf} · ${money(Math.max(0,est-pd))} ${t.left}`;
+ $("paidBar").style.width=(est?Math.min(100,pd/est*100):0)+"%";
+}
+function row(it){
+ const t=T[lang],dis=canWrite?"":" disabled",id=esc(it.id);
+ return `<tr class="s-${esc(it.status)}" data-id="${id}">
+<td class="st" data-l="${t.status}"><select data-f="status" aria-label="${t.status}"${dis}>${ST.map(s=>`<option value="${s}"${s===it.status?" selected":""}>${t.st[s]}</option>`).join("")}</select></td>
+<td class="it" data-l="${t.title}"><textarea rows="1" data-f="t" aria-label="${t.title}"${dis}>${esc(tx(it,"t"))}</textarea></td>
+<td class="ow" data-l="${t.owner}"><input data-f="owner" list="owl" aria-label="${t.owner}" value="${esc(it.owner||"")}"${dis}></td>
+<td class="nx" data-l="${t.next}"><textarea rows="1" data-f="nx" aria-label="${t.next}"${dis}>${esc(tx(it,"nx"))}</textarea></td>
+<td class="du" data-l="${t.due}"><input type="date" data-f="due" aria-label="${t.due}" value="${esc(it.due||"")}"${dis}></td>
+<td class="num" data-l="${t.cost}"><input type="number" min="0" step="0.01" inputmode="decimal" data-f="price" aria-label="${t.cost}" value="${esc(it.price??"")}"${dis}></td>
+<td class="num" data-l="${t.paid}"><input type="number" min="0" step="0.01" inputmode="decimal" data-f="paid" aria-label="${t.paid}" value="${esc(it.paid||"")}"${dis}></td>
+<td class="cm" data-l="${t.comments}"><textarea rows="1" data-f="d" aria-label="${t.comments}"${dis}>${esc(tx(it,"d"))}</textarea></td>
+<td class="x">${canWrite?`<button class="xb" data-del="${id}" aria-label="${t.delRow}" title="${t.delRow}">×</button>`:""}</td></tr>`;
+}
+function grow(root){root.querySelectorAll("textarea").forEach(a=>{a.style.height="auto";a.style.height=a.scrollHeight+"px"})}
+function render(){
+ stats();const t=T[lang];
+ if(!ready)return;
+ if(!db){$("list").innerHTML=`<p class="empty">${t.noDb}</p>`;return}
+ if(!items.length){$("list").innerHTML=`<p class="empty">${t.empty}</p>`;return}
+ const q=$("q").value.trim().toLowerCase(),fc=$("fCat").value,fs=$("fSt").value,fo=$("fOw").value;
+ const vis=items.filter(i=>(!fc||catOf(i)===fc)&&(!fs||(fs==="open"?isOpen(i):i.status===fs))&&(!fo||(fo==="-"?!i.owner:String(i.owner||"").toLowerCase().includes(fo.toLowerCase())))&&(!q||[i.t_es,i.t_en,i.nx_es,i.nx_en,i.d_es,i.d_en,i.owner].join(" ").toLowerCase().includes(q)));
+ if(!vis.length){$("list").innerHTML=`<p class="empty">${t.none}</p>`;return}
+ const head=`<thead><tr><th>${t.status}</th><th>${t.title}</th><th>${t.owner}</th><th>${t.next}</th><th>${t.due}</th><th style="text-align:right">${t.cost}</th><th style="text-align:right">${t.paid}</th><th>${t.comments}</th><th></th></tr></thead>`;
+ const body=CATS.map(c=>{
+  const g=vis.filter(i=>catOf(i)===c[0]);if(!g.length)return"";
+  const sum=g.filter(i=>i.status!=="notneeded").reduce((a,i)=>a+total(i),0),op=g.filter(isOpen).length;
+  return `<tr class="grp"><td colspan="9"><h2>${esc(catName(c[0]))}<small>${g.length} ${t.rows} · ${op} ${t.open}${sum?" · "+money(sum):""}${canWrite?` · <button class="addr" data-addcat="${c[0]}">${t.addHere}</button>`:""}</small></h2></td></tr>`+g.map(row).join("");
+ }).join("");
+ $("list").innerHTML=(canWrite?"":`<p class="note">${t.ro}</p>`)+`<div class="sheet"><table>${head}<tbody>${body}</tbody></table></div>`;
+ grow($("list"));
+}
+function setLang(l){lang=l;try{localStorage.setItem("wlang",l)}catch(e){}chrome();render()}
+const timers={};
+function flash(k){$("saving").textContent=T[lang][k]}
+const URL_=(window.SCRIPT_URL||"").trim();
+let code="";try{code=localStorage.getItem("wcode")||""}catch(e){}
+async function api(body){
+ const r=await fetch(URL_,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...body,code})});
+ const j=await r.json();if(j.error==="passcode"){showGate(true);throw new Error("passcode")}
+ if(j.items)apply(j.items);if(j.error)throw new Error(j.error);return j;
+}
+let saving=0;
+async function save(id,patch){
+ flash("saving");saving++;
+ try{await api({action:"update",id,patch});flash("saved")}catch(e){flash("err")}finally{saving--}
+}
+function editing(){const a=document.activeElement;return !!(a&&a.closest&&a.closest("#list tr[data-id]"))}
+function apply(rows){
+ items=rows.map(r=>({...r,id:String(r.id),price:r.price===""?null:r.price,paid:r.paid===""?0:r.paid})).sort((x,y)=>(+x.order||0)-(+y.order||0));
+ ready=true;db=true;
+ if(editing()){stats();return}
+ owners();render();
+}
+$("list").addEventListener("input",e=>{if(e.target.tagName!=="SELECT")onEdit(e)});
+$("list").addEventListener("change",e=>{if(e.target.tagName==="SELECT")onEdit(e)});
+$("list").addEventListener("focusout",()=>setTimeout(()=>{const a=document.activeElement;if(!(a&&a.closest&&a.closest("#list tr[data-id]"))){owners();render()}},0));
+$("list").addEventListener("click",e=>{
+ const ad=e.target.closest("[data-addcat]");if(ad){addRow(ad.dataset.addcat);return}
+ const b=e.target.closest("[data-del]");if(!b)return;pending=b.dataset.del;$("mTxt").textContent=T[lang].confirmDel;$("modal").classList.add("on");$("mYes").focus()});
+$("mNo").onclick=()=>$("modal").classList.remove("on");
+$("mYes").onclick=async()=>{$("modal").classList.remove("on");const id=pending;pending=null;if(!db||!id)return;items=items.filter(i=>i.id!==id);render();flash("saving");try{await api({action:"delete",id});flash("saved")}catch(e){flash("err")}};
+async function addRow(cat){
+ if(!db)return;
+ const id="n"+Date.now().toString(36),inCat=items.filter(i=>catOf(i)===cat);
+ const ord=(inCat.length?Math.max(...inCat.map(i=>+i.order||0)):Math.max(0,...items.map(i=>+i.order||0)))+1;
+ const row={cat,status:"todo",owner:"",due:"",price:null,paid:0,t_es:"",t_en:"",nx_es:"",nx_en:"",d_es:"",d_en:"",order:ord};
+ $("fSt").value="";$("q").value="";$("fOw").value="";if($("fCat").value&&$("fCat").value!==cat)$("fCat").value="";
+ items.push({id,...row});items.sort((x,y)=>(+x.order||0)-(+y.order||0));render();
+ const x=document.querySelector(`tr[data-id="${id}"] td.it textarea`);if(x)x.focus();
+ flash("saving");try{await api({action:"add",id,row});flash("saved")}catch(e){flash("err")}
+}
+$("add").onclick=()=>addRow($("fCat").value||"other");
+["q","fCat","fSt","fOw"].forEach(i=>$(i).addEventListener("input",render));
+$("l-es").onclick=()=>setLang("es");$("l-en").onclick=()=>setLang("en");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").classList.remove("on")});
+chrome();stats();
+function showGate(bad){$("gate").hidden=false;$("gate").style.display="flex";$("gateErr").textContent=bad?T[lang].gateErr:"";$("list").innerHTML="";$("code").focus()}
+async function load(){
+ if(!URL_||URL_.includes("PASTE")){$("list").innerHTML=`<p class="empty">${T[lang].noCfg}</p>`;return}
+ if(!code){showGate(false);return}
+ try{
+  const r=await fetch(URL_+"?code="+encodeURIComponent(code));const j=await r.json();
+  if(j.error==="passcode"){showGate(true);return}
+  $("gate").hidden=true;$("gate").style.display="none";apply(j.items||[]);
+ }catch(e){if(!items.length){ready=true;db=null;render()}}
+}
+$("gate").addEventListener("submit",e=>{e.preventDefault();code=$("code").value.trim();try{localStorage.setItem("wcode",code)}catch(x){}load()});
+setInterval(()=>{if(document.visibilityState==="visible"&&db&&!editing()&&!saving&&!$("modal").classList.contains("on"))load()},30000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&db&&!editing())load()});
+load();
+}
+</script>
+</body></html>
