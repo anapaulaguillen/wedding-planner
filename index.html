@@ -248,7 +248,7 @@ async function load(){
  if(!URL_||URL_.includes("PASTE")){$("list").innerHTML=`<p class="empty">${T[lang].noCfg}</p>`;return}
  try{
   const r=await fetch(URL_+"?code="+encodeURIComponent(code));const j=await r.json();
-  if(j.error==="passcode"){showGate(true);return}
+  if(j.error==="passcode"){showGate(!!code);return}
   $("gate").hidden=true;$("gate").style.display="none";apply(j.items||[]);
  }catch(e){if(!items.length){ready=true;db=null;render()}}
 }
